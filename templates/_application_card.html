@@ -1,0 +1,19 @@
+<div class="card app-card mb-2 p-2" id="app-{{a.id}}">
+  <div class="d-flex justify-content-between">
+    <div>
+      <strong>{{ a.candidate.name }}</strong>
+      <div class="small text-muted">{{ a.candidate.email }}</div>
+    </div>
+    <a class="btn btn-sm btn-outline-primary" href="/applications/{{a.id}}">Open</a>
+  </div>
+  <div class="mt-2 d-flex gap-1">
+    {% for st in ['Applied','Screening','Interview','Offer'] %}
+      {% if st != a.stage %}
+      <form hx-post="/applications/{{a.id}}/move" hx-target="#app-{{a.id}}" hx-swap="outerHTML">
+        <input type="hidden" name="stage" value="{{st}}">
+        <button class="btn btn-xs btn-light border small">{{st}}</button>
+      </form>
+      {% endif %}
+    {% endfor %}
+  </div>
+</div>

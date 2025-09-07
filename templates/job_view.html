@@ -1,0 +1,25 @@
+{% extends 'layout.html' %}{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div><h1 class="h4 mb-0">{{ job.title }}</h1><div class="text-muted small">{{ job.location }}</div></div>
+  <a class="btn btn-success" href="/jobs/{{ job.id }}/candidate/new">Add Candidate</a>
+</div>
+
+<div class="row g-3">
+{% for s in stages %}
+  <div class="col-md-3">
+    <div class="stage-col p-2">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <h5 class="h6 mb-0">{{ s }}</h5>
+      </div>
+      <div class="card-kanban" id="col-{{s}}">
+        {% for a in grouped[s] %}
+          {% include '_application_card.html' with context %}
+        {% else %}
+          <div class="text-muted small">No candidates</div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+{% endfor %}
+</div>
+{% endblock %}

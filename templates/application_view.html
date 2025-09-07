@@ -1,0 +1,33 @@
+{% extends 'layout.html' %}{% block content %}
+<h1 class="h4 mb-3">{{ a.candidate.name }} – {{ a.job.title }}</h1>
+<div class="row g-3">
+  <div class="col-md-4">
+    <div class="card p-3">
+      <div><strong>Email:</strong> {{ a.candidate.email }}</div>
+      {% if a.candidate.phone %}<div><strong>Phone:</strong> {{ a.candidate.phone }}</div>{% endif %}
+      {% if a.candidate.source %}<div><strong>Source:</strong> {{ a.candidate.source }}</div>{% endif %}
+      <div class="mt-2"><strong>Stage:</strong> <span class="badge bg-secondary">{{ a.stage }}</span></div>
+      {% if a.resume_file %}<div class="mt-2"><a href="/uploads/{{a.resume_file}}" target="_blank">View CV</a></div>{% endif %}
+    </div>
+  </div>
+  <div class="col-md-8">
+    <div class="card p-3">
+      <h5 class="h6">Notes</h5>
+      <form method="post" action="/applications/{{a.id}}/notes">
+        {{ form.csrf_token }}
+        {{ form.notes(class='form-control', rows=6, placeholder='Interview notes, feedback, etc.') }}
+        <div class="mt-2">{{ form.submit(class='btn btn-primary btn-sm') }}</div>
+      </form>
+      <hr>
+      <h5 class="h6">Activity</h5>
+      <ul class="small">
+        {% for act in a.activities|sort(attribute='at', reverse=True) %}
+          <li>{{ act.at.strftime('%Y-%m-%d %H:%M') }} – {{ act.action }}</li>
+        {% else %}
+          <li class="text-muted">No activity yet.</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}
